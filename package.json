@@ -1,0 +1,54 @@
+{
+  "name": "json-term-preview",
+  "displayName": "JSON Term Preview",
+  "description": "Shows i18n terms on hover",
+  "version": "0.0.2",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./build/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "JSON Term Preview",
+      "properties": {
+        "json-term-preview.termsPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the folder containing the i18n JSON files (relative to the workspace root)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "webpack --output-path ./build",
+    "watch": "webpack --watch --output-path ./build",
+    "package": "webpack --mode production --devtool hidden-source-map --output-path ./build && vsce package --out ./build",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "20.2.5",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^5.59.8",
+    "@typescript-eslint/parser": "^5.59.8",
+    "eslint": "^8.41.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "ts-loader": "^9.4.3",
+    "typescript": "^5.1.3",
+    "vsce": "^2.15.0",
+    "webpack": "^5.85.0",
+    "webpack-cli": "^5.1.1"
+  }
+}

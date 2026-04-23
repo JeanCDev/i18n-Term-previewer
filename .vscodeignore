@@ -1,0 +1,8 @@
+.vscode-test
+.vscode-test-compile
+.vscode-test-coverage
+.nyc_output
+out/
+node_modules/
+src/
+*.vsix
